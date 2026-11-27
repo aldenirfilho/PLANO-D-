@@ -46,6 +46,7 @@ PDF_NAME = 'quando-cinco-luzes-se-encontram.pdf'
 share_message = f'🔥📖 Conheça a HQ de origem dos cinco cavaleiros do PLANO D: 8 páginas e 24 quadros sobre fé em Deus, inclusão neurodivergente e cuidado socioambiental.\n\nLeia gratuitamente, sem login:\n{PUBLIC}/hq/\n\nNa página você também pode baixar o PDF e ler a versão em texto.'
 share_url = 'https://wa.me/?text=' + quote(share_message, safe='')
 resources = f'''<aside class="hq-resources" aria-labelledby="hq-resources-title"><div><p class="eyebrow">LEVE A HISTÓRIA COM VOCÊ</p><h2 id="hq-resources-title">Para guardar e compartilhar.</h2><p>Baixe a HQ ou convide alguém para conhecer os cinco cavaleiros.</p></div><div class="hq-resource-actions"><a class="button button-secondary" href="{PDF_NAME}" download="PLANO-D-HQ-origem.pdf">Baixar HQ em PDF ↓</a><a class="button button-primary" href="{e(share_url)}" target="_blank" rel="noopener noreferrer">Compartilhar HQ no WhatsApp ↗</a></div><p class="hq-resource-note">PDF com 10 folhas: capa, oito páginas ilustradas e créditos. A mensagem do WhatsApp fica pronta; você escolhe para quem enviar.</p></aside>'''
+portal = '''<aside class="hq-resources" aria-labelledby="portal-title"><div><p class="eyebrow">PLANO D × REALMETAVERSO</p><h2 id="portal-title">Do cosmos ao cuidado.</h2><p>Continue pelas leituras públicas do Realmetaverso. Cinco percursos aproximam os cavaleiros de fé com liberdade, inclusão e responsabilidade pela vida.</p></div><div class="hq-resource-actions"><a class="button button-secondary" href="../realmetaverso/">Explorar a conexão ↗</a></div><p class="hq-resource-note">Uma ponte editorial de leitura. A HQ e seus 24 quadros permanecem nesta edição.</p></aside>'''
 
 
 header = '''<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -150,6 +151,7 @@ html = document_head(data['title'], description, 'hq/', with_script=True) + f'''
       <div><p class="eyebrow">Cinco caminhos, um propósito</p><h2>Há mais por trás<br>de cada luz.</h2><p>Conheça as histórias, os poderes imaginários e os compromissos de Nexo, Raiz, Brasa, Prisma e Lúmen.</p><nav class="hq-character-links" aria-label="Fichas dos cavaleiros">{character_links}</nav></div>
       <div><p class="eyebrow">Um gesto possível</p><h2>Leve o cuidado<br>para perto.</h2><p>Pergunte de que ajuda alguém precisa, ofereça diferentes formas de participar ou conheça uma causa socioambiental. Cada pessoa escolhe como e quando contribuir.</p><a class="button button-secondary" href="../index.html#doacoes">Conhecer causas do Plano D ↗</a></div>
     </section>
+    {portal}
   </div>
 </main>
 {credits}
@@ -167,6 +169,7 @@ transcript = document_head(f'{data["title"]} · Versão em texto', 'Leitura inte
     <div class="hq-resource-actions"><a class="button button-primary" href="index.html">Abrir a HQ ilustrada →</a><a class="button button-secondary" href="{PDF_NAME}" download="PLANO-D-HQ-origem.pdf">Baixar HQ em PDF ↓</a></div>
     <nav class="transcript-index" aria-label="Índice da história"><ol>{index}</ol></nav>
     {''.join(transcript_articles)}
+    {portal}
     <div class="transcript-return"><a class="text-link" href="index.html">← Voltar à HQ ilustrada</a></div>
   </article>
 </main>
