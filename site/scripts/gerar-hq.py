@@ -41,6 +41,9 @@ cover_title = 'Quando cinco<br>luzes <em>se encontram.</em>' if data['title'] ==
 characters = json.loads((DIST / 'dados/cavaleiros.json').read_text(encoding='utf-8'))
 character_links = ''.join(f'<a href="../cavaleiros/{e(c["id"])}.html" style="--aura:{e(c["color"])}">{e(c["name"])}</a>' for c in characters)
 color_marks = ''.join(f'<span style="--aura:{e(c["color"])}"></span>' for c in characters)
+portal_paths = json.loads((DIST / 'dados/realmetaverso.json').read_text(encoding='utf-8'))['paths']
+path_by_page = {path['hqPage']: path for path in portal_paths}
+assert len(path_by_page) == len(portal_paths) and path_by_page.keys() <= {p['number'] for p in pages}, 'Páginas dos percursos inválidas.'
 
 PDF_NAME = 'quando-cinco-luzes-se-encontram.pdf'
 share_message = f'🔥📖 Conheça a HQ de origem dos cinco cavaleiros do PLANO D: 8 páginas e 24 quadros sobre fé em Deus, inclusão neurodivergente e cuidado socioambiental.\n\nLeia gratuitamente, sem login:\n{PUBLIC}/hq/\n\nNa página você também pode baixar o PDF e ler a versão em texto.'
@@ -79,6 +82,11 @@ transcript_articles = []
 for page in pages:
     number = page['number']
     artwork = f'../assets/hq/pagina-{number:02d}.webp'
+    path = path_by_page.get(number)
+    path_link = (
+        f'\n  <a class="text-link hq-page-link" href="../realmetaverso/#{e(path["id"])}">Seguir o percurso de {e(path["name"])}</a>'
+        if path else ''
+    )
     art = page.get('art', {'width': 1024, 'height': 1536, 'panels': [{'y': i * 512, 'height': 512} for i in range(3)]})
     frames = []
     transcript_frames = []
@@ -105,11 +113,13 @@ for page in pages:
 </section>''')
     page_articles.append(f'''<article class="comic-page" id="pagina-{number}" data-title="{e(page['title'])}" style="--page-aura:{e(page['accent'])}" aria-labelledby="pagina-{number}-titulo">
   <header class="comic-page-header"><div><p class="eyebrow">Página {number:02d} / 08</p><h3 id="pagina-{number}-titulo" tabindex="-1">{e(page['title'])}</h3></div><a class="comic-page-art-link" href="{artwork}" target="_blank" rel="noopener noreferrer" aria-label="Abrir a arte completa da página {number} em nova aba">Ver arte<br>completa ↗</a></header>
-  <div class="comic-panels">{''.join(frames)}</div>
+  <a class="text-link hq-page-link" href="texto.html#pagina-{number}" aria-label="Ler esta página em texto, página {number}">Ler esta página em texto</a>
+  <div class="comic-panels">{''.join(frames)}</div>{path_link}
 </article>''')
-    transcript_articles.append(f'''<section class="transcript-page" id="pagina-{number}" aria-labelledby="texto-pagina-{number}">
+    transcript_articles.append(f'''<section class="transcript-page" id="pagina-{number}" aria-labelledby="texto-pagina-{number}" tabindex="-1">
   <h2 id="texto-pagina-{number}">{number:02d}. {e(page['title'])}</h2>
-  {''.join(transcript_frames)}
+  <a class="text-link hq-page-link" href="./#pagina-{number}" aria-label="Ver esta página ilustrada, página {number}">Ver esta página ilustrada</a>
+  {''.join(transcript_frames)}{path_link}
 </section>''')
 
 options = ''.join(f'<option value="{p["number"]}">{p["number"]:02d} · {e(p["title"].split(" · ")[0])}</option>' for p in pages)
@@ -123,7 +133,7 @@ html = document_head(data['title'], description, 'hq/', with_script=True) + f'''
       <div class="hq-cover-copy"><p class="eyebrow">HQ 01 · A origem dos cinco cavaleiros</p>
         <h1 id="hq-title">{cover_title}</h1>
         <p class="hq-deck">{e(data['premise'])}</p>
-        <div class="hq-cover-actions"><a class="button button-primary" href="#pagina-1">Começar a leitura <span aria-hidden="true">↓</span></a><a class="text-link" href="texto.html">Versão em texto</a><a class="text-link" href="{PDF_NAME}" download="PLANO-D-HQ-origem.pdf">Baixar PDF ↓</a></div>
+        <div class="hq-cover-actions"><a class="button button-primary" href="#pagina-1">Começar a leitura <span aria-hidden="true">↓</span></a><a class="text-link" href="texto.html#pagina-1">Começar em texto</a><a class="text-link" href="{PDF_NAME}" download="PLANO-D-HQ-origem.pdf">Baixar PDF ↓</a></div>
         <p class="hq-cover-meta">8 páginas · 24 quadros · leia no seu ritmo</p>
         <div class="hq-constellation" aria-hidden="true">{color_marks}</div>
       </div>
@@ -166,11 +176,10 @@ transcript = document_head(f'{data["title"]} · Versão em texto', 'Leitura inte
   <article class="hq-transcript">
     <p class="eyebrow">HQ 01 · Versão em texto</p><h1>{title}</h1>
     <p class="transcript-intro">{subtitle}. Aqui você encontra todas as narrações, falas e descrições das cenas, na mesma ordem da HQ ilustrada.</p>
-    <div class="hq-resource-actions"><a class="button button-primary" href="index.html">Abrir a HQ ilustrada →</a><a class="button button-secondary" href="{PDF_NAME}" download="PLANO-D-HQ-origem.pdf">Baixar HQ em PDF ↓</a></div>
+    <div class="hq-resource-actions"><a class="button button-primary" href="./#pagina-1">Começar na HQ ilustrada</a><a class="button button-secondary" href="{PDF_NAME}" download="PLANO-D-HQ-origem.pdf">Baixar HQ em PDF ↓</a></div>
     <nav class="transcript-index" aria-label="Índice da história"><ol>{index}</ol></nav>
     {''.join(transcript_articles)}
     {portal}
-    <div class="transcript-return"><a class="text-link" href="index.html">← Voltar à HQ ilustrada</a></div>
   </article>
 </main>
 {credits}

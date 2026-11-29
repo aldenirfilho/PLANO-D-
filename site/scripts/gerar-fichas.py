@@ -8,6 +8,8 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
 characters = json.loads((DIST / 'dados/cavaleiros.json').read_text())
+bridge = json.loads((DIST / 'dados/realmetaverso.json').read_text(encoding='utf-8'))
+hq_pages = {path['id']: path['hqPage'] for path in bridge['paths']}
 assert [c['id'] for c in characters] == ['nexo', 'raiz', 'brasa', 'prisma', 'lumen']
 assert all(len(c['powers']) == 3 for c in characters)
 e = lambda value: escape(str(value), quote=True)
@@ -23,6 +25,7 @@ cards = []
 (DIST / 'cavaleiros').mkdir(exist_ok=True)
 for index, c in enumerate(characters):
     ident, name, aura = c['id'], e(c['name']), e(c['color'])
+    hq_page = hq_pages[ident]
     image = f'../assets/cavaleiros/{ident}.webp'
     powers = ''.join(f'<article class="power-card"><p class="tiny-label">PODER {n:02d}</p><h3>{e(p["name"])}</h3><p>{e(p["description"])}</p></article>' for n, p in enumerate(c['powers'], 1))
     causes = ''.join(f'<a class="button button-secondary" href="../{e(cause["href"])}">{e(cause["label"])} ↗</a>' for cause in c['causes'])
@@ -50,7 +53,7 @@ for index, c in enumerate(characters):
 <section class="profile-section" id="poderes" aria-labelledby="powers-title"><div class="powers-heading"><h2 id="powers-title">Poderes<br>do cavaleiro.</h2><p>Na ficção, a força de {name} ganha forma nestas três habilidades. Cada poder expressa um compromisso de cuidado.</p></div><div class="power-grid">{powers}</div></section>
 <section class="profile-section profile-mission" id="missao" aria-label="Missão e gesto na vida real"><article class="mission-panel"><p class="eyebrow">NO UNIVERSO DA HISTÓRIA</p><h2>A missão de {name}</h2><p>{e(c['mission'])}</p></article><article class="mission-panel"><p class="eyebrow">UM PASSO POSSÍVEL HOJE</p><h2>Na vida real</h2><p>{e(c['realAction'])}</p></article></section>
 <section class="profile-section profile-causes" aria-labelledby="causes-title"><div><h2 id="causes-title">Causas para conhecer.</h2><p>Explore a atuação, os canais oficiais de apoio e a transparência no diretório do PLANO D. A história é uma inspiração; estas instituições reais atuam de forma independente do universo ficcional.</p></div><div class="cause-links">{causes}</div></section>
-<section class="profile-section" aria-labelledby="hq-title"><p class="eyebrow">HQ 01 · A ORIGEM DOS CINCO</p><h2 id="hq-title">Quando cinco luzes<br>se encontram.</h2><p class="profile-prose">Descubra como {name} se uniu aos outros cavaleiros para enfrentar a Cobiça, partilhar decisões e proteger a vida. Oito páginas, 24 quadros e uma versão em texto para ler no seu ritmo.</p><div class="hero-actions"><a class="button button-primary" href="../hq/">Ler a HQ de origem ↗</a><a class="text-link" href="../hq/texto.html">Ler em texto ↗</a></div></section>
+<section class="profile-section" aria-labelledby="hq-title"><p class="eyebrow">HQ 01 · A ORIGEM DOS CINCO</p><h2 id="hq-title">Quando cinco luzes<br>se encontram.</h2><p class="profile-prose">Descubra como {name} se uniu aos outros cavaleiros para enfrentar a Cobiça, partilhar decisões e proteger a vida. Oito páginas, 24 quadros e uma versão em texto para ler no seu ritmo.</p><div class="hero-actions"><a class="button button-primary" href="../hq/#pagina-{hq_page}">Abrir a página {hq_page} ilustrada</a><a class="text-link" href="../hq/texto.html#pagina-{hq_page}">Ler a página {hq_page} em texto</a></div></section>
 <section class="profile-section" aria-labelledby="team-title"><p class="eyebrow">CINCO CAMINHOS · UM PROPÓSITO</p><h2 id="team-title">Conheça a equipe.</h2><nav class="profile-team-nav" aria-label="Fichas dos cinco cavaleiros">{team}</nav><nav class="profile-turn-page" aria-label="Explorar outras fichas"><a href="{e(previous['id'])}.html">← {e(previous['name'])}</a><a href="{e(following['id'])}.html">{e(following['name'])} →</a></nav></section>
 <section class="profile-section" aria-labelledby="portal-title"><p class="eyebrow">PLANO D × REALMETAVERSO</p><h2 id="portal-title">A chama atravessa<br>outros mundos.</h2><p class="profile-prose">Explore uma ponte de leitura entre {name} e os temas públicos do Realmetaverso: fé com liberdade, cooperação, inclusão e cuidado com a vida. Uma sugestão para ler, refletir e escolher um gesto possível.</p><div class="hero-actions"><a class="button button-secondary" href="../realmetaverso/#{ident}">O caminho de {name} no portal ↗</a></div></section>
 <p class="profile-note">Narrativa autoral preparada com assistência de IA por solicitação do idealizador. Os cavaleiros são alegorias dos valores do PLANO D. <a class="text-link" href="../direitos.html">Direitos e créditos ↗</a></p>

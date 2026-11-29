@@ -11,14 +11,24 @@ DIST = ROOT / 'dist'
 data = json.loads((DIST / 'dados/realmetaverso.json').read_text(encoding='utf-8'))
 e = lambda value: escape(str(value), quote=True)
 assert [p['id'] for p in data['paths']] == ['nexo', 'raiz', 'brasa', 'prisma', 'lumen']
+assert [p['hqPage'] for p in data['paths']] == list(range(1, 6))
 assert all(urlsplit(item['url']).netloc == 'aldenirfilho.github.io' and urlsplit(item['url']).path.startswith('/realmetaverso/') for item in data['routes'] + data['paths'])
 assert all(re.fullmatch(r'#[0-9a-fA-F]{6}', p['color']) for p in data['paths'])
 date_br = '/'.join(reversed(data['updatedAt'].split('-')))
 brand = '<span class="brand-mark" aria-hidden="true">P<span>↗</span>D</span><span class="brand-name">PLANO D<small>360 X · SOBRAL–CEARÁ</small></span>'
 route_cards = ''.join(f'''<article class="portal-route"><p class="eyebrow">ROTA {e(r['number'])}</p><h3>{e(r['title'])}</h3><p>{e(r['description'])}</p><a class="text-link" href="{e(r['url'])}" target="_blank" rel="noopener noreferrer">{e(r['label'])} ↗</a></article>''' for r in data['routes'])
-paths = ''.join(f'''<article class="portal-path" id="{e(p['id'])}" style="--aura:{e(p['color'])}" aria-labelledby="path-{e(p['id'])}">
-  <a class="portal-portrait" href="../cavaleiros/{e(p['id'])}.html" aria-label="Abrir a ficha de {e(p['name'])}"><img src="../assets/cavaleiros/{e(p['id'])}-card.webp" width="480" height="720" alt="Retrato ficcional de {e(p['name'])}, com armadura cósmica e aura flamejante" loading="lazy"></a>
-  <div class="portal-path-copy"><p class="eyebrow">{e(p['name'])} · PONTE DE LEITURA</p><h3 id="path-{e(p['id'])}">{e(p['theme'])}</h3><p>{e(p['description'])}</p><a class="text-link" href="{e(p['url'])}" target="_blank" rel="noopener noreferrer">Ler: {e(p['reading'])} ↗</a></div>
+paths = ''.join(f'''<article class="portal-path" id="{e(p['id'])}" tabindex="-1" style="--aura:{e(p['color'])}" aria-labelledby="path-{e(p['id'])}">
+  <div class="portal-reading">
+    <div class="portal-portrait"><img src="../assets/cavaleiros/{e(p['id'])}-card.webp" width="480" height="720" alt="Retrato ficcional de {e(p['name'])}, com armadura cósmica e aura flamejante" loading="lazy"></div>
+    <header class="portal-path-heading"><p class="eyebrow">{e(p['name'])} · PONTE DE LEITURA</p><h3 id="path-{e(p['id'])}">{e(p['theme'])}</h3></header>
+    <div class="portal-path-copy"><p>{e(p['description'])}</p><a class="text-link" href="{e(p['url'])}">Ler: {e(p['reading'])}</a>
+      <nav class="portal-path-links" aria-label="Ficha e HQ de {e(p['name'])}">
+        <a class="text-link" href="../cavaleiros/{e(p['id'])}.html">Abrir a ficha de {e(p['name'])}</a>
+        <a class="text-link" href="../hq/#pagina-{p['hqPage']}">Página {p['hqPage']} ilustrada</a>
+        <a class="text-link" href="../hq/texto.html#pagina-{p['hqPage']}">Página {p['hqPage']} em texto</a>
+      </nav>
+    </div>
+  </div>
   <div class="portal-action"><p class="tiny-label">NA VIDA REAL</p><p>{e(p['action'])}</p><a class="text-link" href="{e(p['localHref'])}">{e(p['actionLabel'])} →</a></div>
 </article>''' for p in data['paths'])
 limits = ''.join(f'<li>{e(item)}</li>' for item in data['limits'])

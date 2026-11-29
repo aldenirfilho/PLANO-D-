@@ -132,7 +132,7 @@ def footer(c, number: int, label: str, dark=False):
     c.drawRightString(PAGE_W - MARGIN, 21, f'FOLHA {number:02d} / 10')
 
 
-def cover(c, story, pictures):
+def cover(c, story, picture):
     c.setFillColor(NIGHT)
     c.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
     c.setFillColor(CYAN)
@@ -153,9 +153,11 @@ def cover(c, story, pictures):
               MARGIN, top - 24, 408, style('cover-author', 10.5, 15, colors.white))
     paragraph(c, f'<link href="{HQ_URL}" color="#67e8f9"><u>Ler a HQ no site público do PLANO D</u></link>',
               MARGIN, 91, 407, style('cover-link', 10.5, 15, CYAN))
-    x, y, h = 490, 72, 454
-    reader, (iw, ih) = pictures[-1]
-    w = h * iw / ih
+    reader, (iw, ih) = picture
+    x = 465
+    w = PAGE_W - MARGIN - x - 6
+    h = w * ih / iw
+    y = (PAGE_H - h) / 2
     c.setFillColor(colors.HexColor('#17253a'))
     c.roundRect(x - 6, y - 6, w + 12, h + 12, 4, fill=1, stroke=0)
     c.drawImage(reader, x, y, w, h, preserveAspectRatio=True, mask='auto')
@@ -279,6 +281,8 @@ def main():
     pictures = [image_reader(DIST / 'assets' / 'hq' / f'pagina-{n:02d}.webp',
                              args.jpeg_quality)
                 for n in range(1, 9)]
+    cover_picture = image_reader(DIST / 'assets' / 'cavaleiros-plano-d.webp',
+                                 args.jpeg_quality)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     c = canvas.Canvas(str(OUTPUT), pagesize=(PAGE_W, PAGE_H),
                       pageCompression=1)
@@ -286,7 +290,7 @@ def main():
     c.setAuthor(story['credits']['idealization'])
     c.setSubject('HQ ficcional: fé, inclusão neurodivergente e cuidado socioambiental')
     c.setCreator('PLANO D - scripts/gerar-hq-pdf.py')
-    cover(c, story, pictures)
+    cover(c, story, cover_picture)
     for page, picture in zip(story['pages'], pictures):
         story_page(c, page, picture)
     credits_page(c, story)
