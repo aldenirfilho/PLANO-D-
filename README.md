@@ -13,6 +13,11 @@ Cuidado com os extraterrestres inimigos e com os vegasianos.
 Acervo autoral de inspiração católica e leitura voluntária; a participação nas ações
 cívicas e sociais permanece aberta a pessoas de qualquer crença ou sem religião.
 
+## 🕊️ Mensagens que Importam
+
+[Abrir o blog](https://aldenirfilho.github.io/biblia-sem-jaula-365/blog/) — blog inter-religioso (✡️ judaísmo, ✝️ cristianismo e ☪️ islã): fólios diários, estudos, diário de mensagens e PDFs.
+O código está em [mensagens-que-importam/](mensagens-que-importam/README.md).
+
 ## 🌐 Site do PLANO D
 
 [Abrir o site](https://plano-d-comunidade.aldenirmed.chatgpt.site) — acesso público, sem login no ChatGPT.
