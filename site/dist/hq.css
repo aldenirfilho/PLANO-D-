@@ -56,6 +56,9 @@ html:has(.hq-page) { scroll-behavior: auto; }
 .comic-page-header h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; line-height: 1.2; font-size: clamp(1.7rem, 3.3vw, 2.6rem); letter-spacing: -.03em; }
 .comic-page-header h3:focus { outline: 3px solid #9adce3; outline-offset: 7px; border-radius: 2px; }
 .comic-page-art-link { color: #b9c6d8; font-size: .7rem; line-height: 1.5; text-decoration: underline; text-underline-offset: 4px; flex-shrink: 0; text-align: right; }
+.hq-page-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
+.comic-page-header + .hq-page-link { margin-bottom: 12px; }
+.comic-panels + .hq-page-link { margin-top: 12px; }
 .comic-panels { display: grid; gap: 18px; }
 .comic-panel { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); background: #111b2b; border: 1px solid #3a4b62; overflow: hidden; border-radius: 5px; margin: 0; }
 .panel-visual { aspect-ratio: var(--panel-ratio, 2 / 1); position: relative; overflow: hidden; align-self: center; width: 100%; background: #050b14; }
@@ -101,7 +104,6 @@ html:has(.hq-page) { scroll-behavior: auto; }
 .transcript-panel p { margin-block: 10px; font-size: 1rem; line-height: 1.9; }
 .transcript-description { color: #aebbd0; border-left: 2px solid #49617e; padding-left: 18px; }
 .transcript-dialogue { color: #f5f0e5; padding-left: 18px; }
-.transcript-return { margin-top: 32px; }
 @media (max-width: 960px) {
   .hq-wrap { width: min(1160px, calc(100% - 40px)); }
   .hq-cover { gap: 28px; padding-block: 45px; }
@@ -162,7 +164,7 @@ html:has(.hq-page) { scroll-behavior: auto; }
 }
 @media print {
   .hq-page { color-scheme: light; background: white; color: #111; }
-  .hq-header, .reader-tools, .reader-bottom, .hq-cover-actions, .hq-intro-note, .hq-afterword, .comic-page-art-link, .transcript-index, .transcript-return { display: none !important; }
+  .hq-header, .reader-tools, .reader-bottom, .hq-cover-actions, .hq-intro-note, .hq-afterword, .comic-page-art-link, .hq-page-link, .transcript-index { display: none !important; }
   .hq-wrap { width: 100%; }
   .hq-cover { padding-block: 20px; }
   .hq-cover h1, .hq-cover h1 em, .hq-page h2, .hq-page h3, .hq-page p { color: #111; }
@@ -172,3 +174,13 @@ html:has(.hq-page) { scroll-behavior: auto; }
   .panel-caption { background: white; }
   .hq-credits { color: #111; }
 }
+
+/* Recursos da edição: download e mensagem que o visitante revisa antes de enviar. */
+.hq-resources { margin-block: 18px 35px; padding: 27px; background: #101a2b; border: 1px solid #49617e; border-left: 3px solid #ffd166; border-radius: 8px; }
+.hq-resources h2 { font-size: clamp(1.65rem,3vw,2.3rem); letter-spacing: -.04em; line-height: 1.15; margin-block: 11px 15px; }
+.hq-resources p:not(.eyebrow) { font-size: .9rem; line-height: 1.85; color: #c1cde0; }
+.hq-resource-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 21px; align-items: center; }
+.hq-resources .hq-resource-note { font-size: .75rem; margin-top: 19px; max-width: 780px; }
+.hq-transcript > .hq-resource-actions { margin-block: 25px; }
+@media (max-width: 700px) { .hq-resources { padding: 22px; margin-bottom: 28px; } .hq-resource-actions { gap: 12px; } .hq-resource-actions .button { font-size: .76rem; } }
+@media print { .hq-resources, .hq-resource-actions { display: none !important; } }

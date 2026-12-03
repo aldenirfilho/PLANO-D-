@@ -56,3 +56,21 @@ Edição de 22/10/2026. Oito páginas e 24 quadros contam as origens, o encontro
 - Fontes do cânone, prompts e registro das artes: `ARTE-HQ.md`.
 
 Endereço da HQ: https://plano-d-comunidade.aldenirmed.chatgpt.site/hq/
+
+
+### Continuação da HQ — download e compartilhamento
+
+A edição de oito páginas e 24 quadros foi preservada. O leitor em `dist/hq/index.html` e a versão em texto oferecem download de `dist/hq/quando-cinco-luzes-se-encontram.pdf`. O PDF contém dez folhas (capa, oito páginas com arte e texto selecionável e créditos). O botão do WhatsApp apenas abre a mensagem com o link público, para revisão e envio pelo visitante.
+
+O gerador `scripts/gerar-hq.py` também produz `dist/hq/origem.html` como endereço compatível, com a mesma HQ e URL canônica `/hq/`. Para atualizar o PDF, execute `python3 scripts/gerar-hq-pdf.py`; para atualizar as páginas, execute `python3 scripts/gerar-hq.py`. As imagens, os 24 quadros, as fichas, a biblioteca e os dados de doações não são alterados por esta continuação.
+
+### Ponte pública com o Realmetaverso
+
+O portal `dist/realmetaverso/index.html` conecta o PLANO D ao Códice Vivo e às publicações já públicas em `https://aldenirfilho.github.io/realmetaverso/`. A entrada aparece no início, na navegação, nas cinco fichas e após a HQ. Há quatro portas de leitura e cinco percursos que ligam os valores de cada cavaleiro a uma fonte pública e a um gesto possível na vida real.
+
+- Fonte editorial e URLs: `dist/dados/realmetaverso.json`, com data de consulta, registro do README público e limites da conexão.
+- Regenerar portal e entrada no início: `python3 scripts/gerar-portal-realmetaverso.py`.
+- Regenerar fichas e HQ: `python3 scripts/gerar-fichas.py` e `python3 scripts/gerar-hq.py`; esses geradores preservam os links para o portal.
+- Estilo: `dist/realmetaverso.css`. Imagens existentes reutilizadas, sem nova geração ou alteração das artes.
+
+A conexão é editorial e por links: não há API, compartilhamento de login, telemetria ou sincronização entre os projetos. O acervo privado do Realmetaverso não foi copiado; o portal não cria novo Ato nem altera o cânone das histórias. Normas e poderes são ficcionais; participação e ajuda são voluntárias. Biblioteca, doações, QR codes e PDF permanecem preservados.
